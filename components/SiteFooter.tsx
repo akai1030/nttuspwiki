@@ -22,12 +22,13 @@ export function SiteFooter({ detailed = false }: { detailed?: boolean } = {}) {
           ) : null}
           <span className="font-mono text-[11.5px] tracking-wide text-meta tnum">{copy.foot.en}</span>
         </div>
+        {/* 這兩個連結夾在說明文字裡、跟旁邊的字只差顏色（對比 1.25:1），要常駐底線才分得出是連結（WCAG 1.4.1）。 */}
         <p className="w-full font-sans text-caption text-meta">
           {copy.foot.analytics}
-          <a href="/updates" className="ml-2 whitespace-nowrap text-accent hover:underline">
+          <a href="/updates" className="ml-2 whitespace-nowrap text-accent underline underline-offset-2 hover:no-underline">
             {copy.foot.updates}
           </a>
-          <a href="/open-source" className="ml-2 whitespace-nowrap text-accent hover:underline">
+          <a href="/open-source" className="ml-2 whitespace-nowrap text-accent underline underline-offset-2 hover:no-underline">
             {copy.foot.openSource}
           </a>
         </p>
