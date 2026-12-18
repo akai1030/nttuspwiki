@@ -131,6 +131,7 @@ export default async function MembersPage(
                         name="password"
                         type="text"
                         minLength={8}
+                        aria-label={c.list.resetLabel}
                         placeholder={c.list.resetPlaceholder}
                         className="w-40 !py-1.5 text-caption"
                       />
@@ -144,7 +145,11 @@ export default async function MembersPage(
                     {/* 變更角色 */}
                     <form action={setMemberRole} className="flex items-center gap-1.5">
                       <input type="hidden" name="id" value={u.id} />
-                      <select name="role" defaultValue={u.role} className={`${selectCls} !py-1.5 text-caption`}>
+                      <select
+                        name="role"
+                        defaultValue={u.role}
+                        aria-label={c.list.role}
+                        className={`${selectCls} !py-1.5 text-caption`}>
                         {ROLE_OPTIONS.map((r) => (
                           <option key={r} value={r}>
                             {roleName(r)}
