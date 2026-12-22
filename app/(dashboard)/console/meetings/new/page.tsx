@@ -27,7 +27,7 @@ export default async function NewMeetingPage(
   const last = await latestMeetingDefaults();
 
   return (
-    <main className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
       <a href="/console/meetings" className="font-sans text-caption text-accent hover:underline">
         ← {c.title}
       </a>

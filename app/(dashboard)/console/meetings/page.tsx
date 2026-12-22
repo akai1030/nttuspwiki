@@ -20,7 +20,7 @@ export default async function MeetingsPage() {
   const now = new Date();
 
   return (
-    <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-serif text-h2">{c.title}</h1>

@@ -83,7 +83,7 @@ export function MeetingShell({
   const due = stepDue(timeline, m.meetingAt, step);
 
   return (
-    <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
       <a href="/console/meetings" className="font-sans text-caption text-accent hover:underline">
         {c.backToList}
       </a>

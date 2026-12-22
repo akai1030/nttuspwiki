@@ -31,6 +31,13 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         />
+        {/* 鍵盤和報讀軟體用：平常看不到，按 Tab 才出現，直接跳過頁首 */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:text-accent"
+        >
+          {copy.site.skipToMain}
+        </a>
         {children}
         {/* PostHog：流量、熱點、操作錄影、前端錯誤。只在正式網域、公開頁啟用，見 lib/posthog.ts */}
         <PostHogTracker />

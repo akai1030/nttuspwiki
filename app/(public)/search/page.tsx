@@ -56,7 +56,7 @@ export default async function SearchPage(
     <>
       <SiteHeader />
 
-      <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap hero:py-section">
+      <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap hero:py-section">
         <header className="mb-8 border-b-2 border-ink pb-8">
           <div className="font-ui text-eyebrow font-medium uppercase tracking-kicker text-accent">
             {copy.searchPage.en}

@@ -4,6 +4,7 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import { copy } from "@/lib/copy";
 import { categoryConfig } from "@/lib/categories";
+import { lawJsonLd, jsonLdString } from "@/lib/law-jsonld";
 import { categorySlug, formatROC, chapterPrefix, shortLawName } from "@/lib/format";
 import {
   getReaderData,
@@ -23,6 +24,7 @@ import { Chip } from "@/components/Tag";
 export const dynamic = "force-dynamic";
 
 const loadReader = cache(getReaderData);
+const SITE = process.env.SITE_URL ?? "https://nttuspcodex.transtation.org";
 
 export async function generateMetadata(
   props: {
@@ -126,6 +128,18 @@ export default async function ReaderPage(props: { params: Promise<{ number: stri
   const chapters = groupByChapter(data);
   const latestRoc = data.amendments[0]?.roc ?? (data.currentDate ? formatROC(data.currentDate) : null);
 
+  const jsonLd = jsonLdString(
+    lawJsonLd({
+      siteUrl: SITE,
+      number: data.number,
+      name: data.name,
+      description: `${data.name}（${data.number}）全文，共 ${data.articleCount} 條，第 ${data.session} 屆現行版。`,
+      currentDate: data.currentDate,
+      currentRoc: data.currentDate ? formatROC(data.currentDate) : null,
+      latestAmendmentRoc: data.amendments[0]?.roc ?? null,
+    })
+  );
+
   const breadcrumb = (
     <>
       <a href="/law" className="hover:text-accent">
@@ -142,6 +156,7 @@ export default async function ReaderPage(props: { params: Promise<{ number: stri
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <SiteHeader breadcrumb={breadcrumb} />
 
       <div className="mx-auto grid max-w-wrap-reader grid-cols-1 rd:grid-cols-[236px_minmax(0,1fr)]">
@@ -176,7 +191,7 @@ export default async function ReaderPage(props: { params: Promise<{ number: stri
         </aside>
 
         {/* 右：主閱讀區（頁面主地標） */}
-        <main className="min-w-0 px-wrap-sm py-12 rd:px-12 rd:py-14">
+        <main id="main" className="min-w-0 px-wrap-sm py-12 rd:px-12 rd:py-14">
           <div className="mx-auto max-w-[900px]">
             <a href="/law" className="mb-6 inline-block font-sans text-caption text-meta hover:text-accent rd:hidden">
               {copy.readerPage.backToIndex}
@@ -216,15 +231,16 @@ export default async function ReaderPage(props: { params: Promise<{ number: stri
               {chapters.map((g, gi) => (
                 <div key={gi}>
                   {g.title && (
-                    <div className="mb-5 mt-11 border-t border-line pt-3.5 text-center font-serif text-chap tracking-chap text-accent">
+                    <h2 className="mb-5 mt-11 border-t border-line pt-3.5 text-center font-serif text-chap tracking-chap text-accent">
                       {g.title.replace(/\s+/g, " ")}
-                    </div>
+                    </h2>
                   )}
                   {g.articles.map((a) => (
                     <ArticleBlock
                       key={a.number}
                       number={a.number}
                       name={a.name ?? undefined}
+                      headingLevel={g.title ? 3 : 2}
                       items={a.items.map((it) => linkify(it, a.refs))}
                       notes={a.refs.length > 0 ? a.refs.map(refToNote) : undefined}
                       action={<CopyCite cite={`《${data.name}》第${a.number}條`} />}
