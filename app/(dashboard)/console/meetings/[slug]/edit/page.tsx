@@ -34,7 +34,7 @@ export default async function EditMeetingPage(
   }
 
   return (
-    <main className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
       <a
         href={`/console/meetings/${meetingKey(m)}`}
         className="font-sans text-caption text-accent hover:underline"

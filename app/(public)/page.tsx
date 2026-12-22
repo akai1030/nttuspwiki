@@ -31,7 +31,7 @@ export default async function Home() {
       <SideRail />
       <SiteHeader />
 
-      <main>
+      <main id="main">
         {/* ── HERO ─────────────────────────────────────────── */}
         <section
           id="hero"

@@ -54,6 +54,10 @@ jobs:
       - name: Typecheck（next typegen && tsc --noEmit）
         run: npm run typecheck
 
+      # 法規頁的結構化資料與報讀軟體用的標題、跳到內容（純函式與原始碼檢查）
+      - name: 法規頁結構測試
+        run: node --import tsx scripts/test-law-jsonld.ts
+
       - name: Lint
         run: npm run lint
 

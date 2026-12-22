@@ -31,7 +31,7 @@ export default async function MembersPage(
   });
 
   return (
-    <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
       <a href="/console" className="font-sans text-caption text-accent hover:underline">
         {c.backToConsole}
       </a>

@@ -8,6 +8,7 @@ export const copy = {
     // SEO 用長描述（layout metadata）。
     description:
       "國立臺東大學學生議會數位法典暨議事系統——彙整學生會 38 部自治法規、772 條條文的查詢與自治制度資料庫。法規檢索、條文參照、修正沿革，第二十屆現行版，逐條可溯源。",
+    skipToMain: "跳到主要內容",
   },
 
   // 首頁 hero

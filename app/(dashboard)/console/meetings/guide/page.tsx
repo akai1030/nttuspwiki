@@ -25,7 +25,7 @@ export default async function GuidePage() {
   ];
 
   return (
-    <main className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
       <h1 className="font-serif text-h2">{g.title}</h1>
       <p className="mt-2 font-sans text-body text-lede-ink">{g.lede}</p>
 

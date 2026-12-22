@@ -67,6 +67,7 @@ function Note({ note }: { note: ArticleNote }) {
 export function ArticleBlock({
   number,
   name,
+  headingLevel = 3,
   items,
   body,
   notes,
@@ -76,6 +77,8 @@ export function ArticleBlock({
 }: {
   number: string;
   name?: string;
+  /** 條名的標題層級：有分章的法規在章（h2）底下是 h3，沒分章的直接 h2。只影響報讀軟體，樣子一樣。 */
+  headingLevel?: 2 | 3;
   /** 結構化款項；每款可為純字串或含 <Xref/> 的節點（內文參照）。與 body 擇一。 */
   items?: ReactNode[];
   /** 自由內文（可含 <Xref/>）；items 未給時使用。 */
@@ -88,6 +91,7 @@ export function ArticleBlock({
 }) {
   const anchorId = id ?? `art-${number}`;
   const hasNotes = notes != null && notes.length > 0;
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article
       id={anchorId}
@@ -109,7 +113,7 @@ export function ArticleBlock({
       </div>
 
       <div className="min-w-0">
-        {name && <div className="mb-2 font-serif text-art-name">{name}</div>}
+        {name && <Heading className="mb-2 font-serif text-art-name">{name}</Heading>}
         {items && items.length > 0 ? (
           <ul className="list-none">
             {items.map((it, i) => (

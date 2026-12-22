@@ -53,7 +53,7 @@ export default async function ConsolePage(
   const tools = TOOLS.filter((t) => !(user.role === "viewer" && t === copy.console.tools.roster));
 
   return (
-    <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
       <h1 className="font-serif text-h2">{copy.console.greeting(displayName)}</h1>
       <p className="mt-4 max-w-reader font-sans text-lede text-lede-ink">{copy.console.lede}</p>
 

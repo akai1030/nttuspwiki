@@ -35,7 +35,7 @@ export default async function LiveMeetingPage(props: { params: Promise<{ slug: s
     return (
       <>
         <SiteHeader />
-        <main className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
+        <main id="main" className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap">
           <h1 className="font-serif text-h2">{c.title}</h1>
           <p className="mt-3 font-sans text-body text-ink">{c.notOpen}</p>
           <p className="mt-1.5 font-sans text-caption text-meta">{c.notOpenHint}</p>
@@ -50,7 +50,7 @@ export default async function LiveMeetingPage(props: { params: Promise<{ slug: s
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
+      <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-ui text-chip uppercase tracking-kicker text-accent">{c.title}</p>

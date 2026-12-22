@@ -49,7 +49,7 @@ export default async function RecipientsPage(props: { searchParams: Promise<{ lo
   const roleRank = (r: Row) => ROLES.indexOf(r.roleTag as (typeof ROLES)[number]);
 
   return (
-    <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
+    <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap">
       <h1 className="font-serif text-h2">{c.title}</h1>
       <p className="mt-2 max-w-reader font-sans text-body text-lede-ink">{c.lede}</p>
       <p className="mt-1 max-w-reader font-sans text-caption text-meta">{c.placeholderNote}</p>

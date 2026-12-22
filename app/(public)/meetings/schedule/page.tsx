@@ -45,7 +45,7 @@ export default function StatutorySchedulePage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap hero:py-section">
+      <main id="main" className="mx-auto max-w-wrap px-wrap-sm py-section-sm hero:px-wrap hero:py-section">
         <a href="/meetings" className="font-sans text-caption text-accent hover:underline">
           {c.back}
         </a>

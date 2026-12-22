@@ -33,7 +33,7 @@ export default function OpenSourcePage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap hero:py-section">
+      <main id="main" className="mx-auto max-w-reader px-wrap-sm py-section-sm hero:px-wrap hero:py-section">
         <header className="border-b-2 border-ink pb-6">
           <h1 className="font-serif text-h2">{o.title}</h1>
           <p className="mt-4 font-sans text-lede text-lede-ink">{o.lede}</p>
