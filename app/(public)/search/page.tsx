@@ -74,18 +74,50 @@ export default async function SearchPage(
             <p className="font-sans text-lede text-lede-ink">{copy.searchPage.emptyPrompt}</p>
           ) : searchError ? (
             <p className="font-sans text-lede text-lede-ink">{copy.searchPage.error}</p>
-          ) : result && result.hits.length > 0 ? (
+          ) : result && (result.hits.length > 0 || result.laws.length > 0) ? (
             <>
-              <div className="mb-6 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-                <span className="font-sans text-body text-ink">
-                  {copy.searchPage.resultCount(result.hits.length)}
-                </span>
-                {result.tokens.length > 0 && (
-                  <span className="font-sans text-caption text-meta">
-                    {copy.searchPage.tokensLabel}：{result.tokens.join(" · ")}
+              {/* 直接對到的法規排最前面 */}
+              {result.laws.length > 0 && (
+                <section aria-label={copy.searchPage.lawsLabel} className="mb-8">
+                  <h2 className="mb-2 font-sans text-body text-ink">{copy.searchPage.lawsLabel}</h2>
+                  {result.laws.map((l) => (
+                    <a
+                      key={l.lawNumber}
+                      href={`/law/${l.lawNumber}${l.articleNumber ? `#art-${l.articleNumber}` : ""}`}
+                      className="-mx-2.5 block border-b border-line-soft px-2.5 py-5 transition-colors hover:bg-paper2"
+                    >
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-mono text-caption font-medium text-accent tnum">
+                          {l.lawNumber}
+                          {l.articleNumber ? ` §${l.articleNumber}` : ""}
+                        </span>
+                        <span className="font-sans text-caption text-meta">{l.category}</span>
+                      </div>
+                      <div className="mt-1.5 font-serif text-art-name text-ink">
+                        {l.lawName}
+                        {l.articleName ? <span className="text-meta"> · {l.articleName}</span> : null}
+                      </div>
+                    </a>
+                  ))}
+                </section>
+              )}
+
+              {result.hits.length > 0 && (
+                <div className="mb-6 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+                  <span className="font-sans text-body text-ink">
+                    {result.partial
+                      ? copy.searchPage.partialCount(result.hits.length, result.capped)
+                      : result.capped
+                        ? copy.searchPage.cappedCount(result.hits.length)
+                        : copy.searchPage.resultCount(result.hits.length)}
                   </span>
-                )}
-              </div>
+                  {result.tokens.length > 0 && (
+                    <span className="font-sans text-caption text-meta">
+                      {copy.searchPage.tokensLabel}：{result.tokens.join(" · ")}
+                    </span>
+                  )}
+                </div>
+              )}
 
               <div>
                 {result.hits.map((hit) => (

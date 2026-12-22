@@ -35,6 +35,7 @@ export async function generateMetadata(
   return {
     title: `${data.name}｜${copy.home.org}${copy.home.sys}`,
     description: `${data.name}（${data.number}）全文——共 ${data.articleCount} 條，第 ${data.session} 屆現行版，逐條可溯源、可跳轉參照。`,
+    alternates: { canonical: `/law/${data.number}` },
   };
 }
 

@@ -10,13 +10,13 @@ export const dynamic = "force-dynamic";
 
 /**
  * GET /api/search?q=關鍵字&limit=30&mode=hybrid|keyword|semantic
- * 公開唯讀、零 API 費的全文檢索（CLAUDE.md 免費優先）。mode 預設 hybrid（關鍵字+語意 RRF）。
- * 回傳：{ query, tokens, mode, hits: [{ lawNumber, lawName, category, articleNumber, snippet, matched, score }] }
+ * 公開唯讀、零 API 費的全文檢索（CLAUDE.md 免費優先）。目前一律以關鍵字查，mode 只為相容保留。
+ * 回傳：{ query, tokens, mode, laws, partial, capped, hits: [{ lawNumber, lawName, category, articleNumber, snippet, matched, score }] }
  */
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get("q")?.trim() ?? "";
   if (!q) {
-    return NextResponse.json({ query: "", tokens: [], mode: "hybrid", hits: [] });
+    return NextResponse.json({ query: "", tokens: [], mode: "hybrid", laws: [], partial: false, capped: false, hits: [] });
   }
   const limit = parseLimit(req.nextUrl.searchParams.get("limit"));
   const modeRaw = req.nextUrl.searchParams.get("mode") as SearchMode | null;

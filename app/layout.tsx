@@ -6,8 +6,12 @@ import "@/styles/tokens.css";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
+  // 沒設的話，canonical 與分享預覽的網址會用開發時的 localhost
+  metadataBase: new URL(process.env.SITE_URL ?? "https://nttuspcodex.transtation.org"),
   title: copy.site.title,
   description: copy.site.description,
+  // 標題與說明不寫在這裡：寫了每一頁分享出去都會變成首頁的標題
+  openGraph: { siteName: `${copy.home.org}${copy.home.sys}`, locale: "zh_TW", type: "website" },
 };
 
 export default function RootLayout({

@@ -4,6 +4,7 @@
  * 資料保真：每筆 quote 皆為法規原文精確子字串，lawNumber/article 直取自來源 JSON（抽取時已程式化驗證）。
  */
 import raw from "@/data/statutory-schedule.json";
+import { compareNumbering } from "@/lib/format";
 
 export type StatutoryItem = {
   lawNumber: string;
@@ -56,7 +57,7 @@ export function scheduleGroups(): ScheduleGroup[] {
     key: k,
     title: TITLES[k].title,
     en: TITLES[k].en,
-    items: buckets[k].sort((a, b) => a.lawNumber.localeCompare(b.lawNumber) || Number(a.article) - Number(b.article)),
+    items: buckets[k].sort((a, b) => compareNumbering(a.lawNumber, b.lawNumber) || compareNumbering(a.article, b.article)),
   }));
 }
 
