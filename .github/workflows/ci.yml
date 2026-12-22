@@ -51,6 +51,10 @@ jobs:
       - name: 表決邏輯與表決法源
         run: npm run verify:voting && npm run verify:vote-rules
 
+      # 搜尋的寫法轉換、法規名與條號比對、條文引用對到哪一部（純函式，讀種子 JSON）
+      - name: 搜尋與引用測試
+        run: npm run test:search
+
       - name: Typecheck（next typegen && tsc --noEmit）
         run: npm run typecheck
 

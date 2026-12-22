@@ -5,6 +5,7 @@ import { getMeetingByKey } from "@/lib/meetings/queries";
 import { rocDateTimeFull } from "@/lib/meetings/roc";
 import { meetingKey } from "@/lib/meetings/slug";
 import { copy } from "@/lib/copy";
+import { siteOrigin } from "@/lib/site-origin";
 import { CopyButton } from "@/components/CopyBlock";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { ruleById, citeOf } from "@/lib/meetings/vote-rules";
@@ -53,7 +54,8 @@ export default async function LiveConsolePage(props: {
 
   const key = meetingKey(m);
   const listed = m.proposals.filter((p) => p.reviewStatus !== "rejected");
-  const shareUrl = `/meetings/${key}/live`;
+  // 要貼給別人的連結，含網域（原本只複製到 /meetings/…，貼出去打不開）
+  const shareUrl = `${await siteOrigin()}/meetings/${key}/live`;
 
   // 現在討論的那一案。決議與票數換算都在這裡完成 ——
   // 會中祕書就守在這一頁，不該為了記一句決議跳回提案頁。
