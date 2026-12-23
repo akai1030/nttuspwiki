@@ -86,7 +86,6 @@ export function getPublicMeetingByKey(key: string) {
       kind: true,
       meetingAt: true,
       location: true,
-      meetingUrl: true,
       docNumber: true,
       proposalDeadline: true,
       status: true,
@@ -108,7 +107,8 @@ export function getPublicMeetingByKey(key: string) {
         },
       },
       milestones: { orderBy: { at: "asc" }, select: { id: true, title: true, at: true, note: true } },
-      // 明確不選：notes（內部備註）、recipients、notices（郵件草稿）、createdById
+      // 明確不選：meetingUrl（視訊會議連結只在開會通知和後台，公開等於誰都能進會議）、
+      // notes（內部備註）、recipients、notices（郵件草稿）、createdById
     },
   });
 }
