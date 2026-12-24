@@ -86,16 +86,6 @@ export default async function PublicMeetingDetail(props: { params: Promise<{ slu
                 <dd>{m.location}</dd>
               </>
             ) : null}
-            {m.meetingUrl ? (
-              <>
-                <dt className="text-meta">{c.link}</dt>
-                <dd className="break-all">
-                  <a href={m.meetingUrl} target="_blank" rel="noreferrer" className="text-accent hover:underline">
-                    {m.meetingUrl}
-                  </a>
-                </dd>
-              </>
-            ) : null}
             {m.docNumber ? (
               <>
                 <dt className="text-meta">{c.doc}</dt>

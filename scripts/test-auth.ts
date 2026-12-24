@@ -9,7 +9,7 @@
  *   3. firstParam：?next=a&next=b、?q=a&q=b 這種重複參數不能讓頁面 500
  *   4. clampQuery：公開搜尋的字數上限
  *   5. parseLimit：/api/search 的 limit 取整數、1～100
- *   6. 公開議事頁的查詢：程委退回的提案不出現在公開議程（讀原始碼）
+ *   6. 公開議事頁的查詢：程委退回的提案不出現在公開議程，視訊會議連結不外流（讀原始碼）
  *   7. 登入次數限制：同時送來的請求不能繞過上限（tryAttempt 先記再驗）
  *   8. 籌備時程的「N 天後／今天／N 天前」照臺北日曆日算
  *   9. 後台表單：整數超出 Postgres Int、提醒天數太大不寫進資料庫；編輯會議的必填跟建立一樣
@@ -123,6 +123,24 @@ test('公開議事頁：程委退回（rejected）的提案不列入公開議程
     const proposals = body[0].match(/proposals: \{[\s\S]*?select:/);
     assert.ok(proposals, `${fn} 沒有選 proposals`);
     assert.match(proposals[0], /where: \{ reviewStatus: \{ not: "rejected" \} \}/, `${fn} 的 proposals 沒排除 rejected`);
+  }
+});
+
+test('不用登入的頁面：不查、也不顯示視訊會議連結', () => {
+  // 會議連結只寫在開會通知和後台。公開頁或現場議事頁帶出來，任何人都能進會議
+  const src = fs.readFileSync(path.join(__dirname, '..', 'lib', 'meetings', 'queries.ts'), 'utf8');
+  for (const fn of ['listPublicMeetings', 'getPublicMeetingByKey', 'getLiveMeetingByKey']) {
+    const body = src.match(new RegExp(`export function ${fn}\\([\\s\\S]*?\\n\\}`));
+    assert.ok(body, `找不到 ${fn}`);
+    assert.match(body[0], /select: \{/, `${fn} 沒有用 select 限定欄位`);
+    assert.doesNotMatch(body[0], /meetingUrl:/, `${fn} 查了 meetingUrl`);
+  }
+  for (const dir of ['app/(public)', 'app/v', 'app/vote', 'app/api', 'components']) {
+    const root = path.join(__dirname, '..', dir);
+    for (const f of fs.readdirSync(root, { recursive: true, encoding: 'utf8' })) {
+      if (!/\.tsx?$/.test(f)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, f), 'utf8'), /meetingUrl/, `${dir}/${f} 用到 meetingUrl`);
+    }
   }
 });
 
