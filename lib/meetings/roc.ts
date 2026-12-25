@@ -88,7 +88,10 @@ export function parseTaipeiLocal(s: string): Date | null {
   if (!m) return null;
   const [, y, mo, d, h, mi] = m;
   const dt = new Date(`${y}-${mo}-${d}T${h}:${mi}:00+08:00`);
-  return Number.isNaN(dt.getTime()) ? null : dt;
+  if (Number.isNaN(dt.getTime())) return null;
+  // Date 會把不存在的日期往後滾（2 月 31 日變成 3 月 3 日、24:00 變隔天 0:00），
+  // server action 收得到手打的值，所以轉回台北牆上時間再比一次，對不上就當沒填。
+  return toTaipeiInputValue(dt) === `${y}-${mo}-${d}T${h}:${mi}` ? dt : null;
 }
 
 /** UTC Date → 台北時間的 datetime-local 值「YYYY-MM-DDTHH:MM」（編輯表單預填）。 */
