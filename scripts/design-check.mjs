@@ -37,7 +37,7 @@
  * ── 只准變少，那要加新值怎麼辦 ──
  *
  * 先改 design/tokens.json 與 styles/tokens.css，讓它變成合規的值，不要調高 design/baseline.json 讓數字過關。
- * 真的要調高，在 PR 說明寫理由、等昀楷確認，見 DESIGN.md「要加新值時」。
+ * 平常不加新值；改版時可以換，寫理由，見 DESIGN.md「要加新值時」。
  *
  * ── 搬檔、改名 ──
  *

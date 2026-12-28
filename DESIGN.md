@@ -1,7 +1,7 @@
 # DESIGN.md · 法典的設計規範
 
 改畫面之前讀這頁。規範寫成程式：值在 `design/tokens.json`，改檔當下 hook 會檢查，CI 跑 `npm run design:check`。
-設計語言（書院光）、元件長相、微文案在 `DESIGN-SYSTEM.md`；兩份對不上時以 `design/tokens.json` 為準，因為檢查程式只認它。
+設計語言（書院光）、元件長相在 `DESIGN-SYSTEM.md`；兩份對不上時以 `design/tokens.json` 為準，因為檢查程式只認它。
 
 ## Tokens
 
@@ -70,7 +70,11 @@ class 名稱沿用原本的（每頁的 H1 叫 `text-h2`），改名要動每一
 
 ## 要加新值時
 
+平常小修只用清單上的值，檢查照樣擋。負責人說要改版時，Claude 可以自己換清單（`design/tokens.json`、`styles/tokens.css` 和這份檔一起改，寫下換了什麼、為什麼），不用先問。改版成品給負責人看過、說可以才上線。
+
+換清單的步驟：
+
 1. 先確認現有 token 真的不夠用。字級 7 級、寬度 3 種是刻意收的，「差 1px 比較好看」不算理由。
 2. 改 `design/tokens.json`，同一個值在 `styles/tokens.css` 加變數，Tailwind 自動吃到；這頁的表同步改。跑 `npm run test:design` 確認兩邊一致。
-3. PR 說明寫為什麼要加、哪些畫面會用，等昀楷確認再合。
+3. PR 說明寫換了什麼、為什麼、哪些畫面會用。
 4. 不要用 `text-[…]` 先頂著，也不要調高 `design/baseline.json` 讓檢查過關。
