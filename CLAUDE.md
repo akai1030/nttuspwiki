@@ -14,7 +14,6 @@
 2. **人在迴路**：合法性檢核是**輔助審查、不是法律判定**。輸出永遠附「僅供參考，正式效力以議會/評議會認定為準」。保留人工覆核欄位與流程。
 3. **免費優先**：查詢與時程**零 token**。檢核預設走**免費規則層**；LLM 是可選、可關的加強層（免費額度 Gemini Flash 或付費 Claude）。不要把付費 LLM 寫成必要相依。
 4. **無障礙地基**：採 USWDS 2.0 的「規則」（WCAG 2.1 AA、鍵盤可達、對比 ≥ 4.5:1、語意標籤、plain language）——但**視覺樣式不套 USWDS**，照 `DESIGN-SYSTEM.md`。
-5. **設計不漂移**：一律用 `design/tokens.json` 的 tokens（色彩/字級/間距/寬度），規則見 `DESIGN.md`。不硬編色碼字級。不要長成 generic AI 樣板。
 6. **公開/私密邊界**：法規查詢全站公開唯讀；檢核與時程後台需幹部登入。別把後台資料洩到公開路由。
 
 ## 技術棧（沿用「網站建立流」，勿自行更換）
@@ -26,26 +25,11 @@
 - 排程：沒有。會前提醒在後台產生草稿、人工送出（`lib/meetings/reminders.ts`）
 - LLM（可選）：Gemini Flash 免費層 / Claude Sonnet 5 + Prompt Caching（付費）
 
-## 檔案結構約定
-```
-app/                 # App Router：公開路由 + (dashboard) 幹部路由 + api/
-  (public)/law/…     # 法規查詢公開頁
-  (dashboard)/…      # 檢核、時程（需登入）
-  api/…              # route handlers
-components/          # UI 元件（依 DESIGN-SYSTEM）
-lib/                 # db.ts, search（斷詞/檢索）, rules（規則引擎）, schedule（時程推算）, copy.ts（微文案集中）
-prisma/schema.prisma # 見 ARCHITECTURE.md 的資料模型
-data/                # 種子：從 法規MD轉檔/法規結構化-第20屆.json 匯入的腳本與檔
-styles/tokens.css    # 來自 DESIGN-SYSTEM.md；值跟 design/tokens.json 一致
-design/              # tokens.json（設計規範）、baseline.json（棘輪基準），見 DESIGN.md
-```
-
 ## 編碼規則
 - 所有 DB 存取走 Prisma（參數化，天然擋 SQL injection）。
 - 預設 Server Components；只有需要互動才 `"use client"`。
 - 檢核輸入與 LLM 輸出一律當**不可信**：渲染前轉義，擋 XSS。PDF 抽出的文字同理。
 - 微文案集中在 `lib/copy.ts`（不要散落字串）。
-- 顏色/字級/間距只用 `design/tokens.json` 的 class 名稱（值在 `styles/tokens.css`，兩份一起改）。
 - LLM 呼叫集中在 `lib/llm/`，可用環境變數切換 provider / 關閉；免費規則層不得依賴它。
 - 網站使用分析（PostHog，2026-10-04 起）：只在正式網域的公開頁啟用，規則寫在 `lib/posthog.ts` 檔頭。`/console`、`/login`、`/v/`、`/vote`、`/styleguide` 不記；新增帶憑證或個資的路徑要加進 `EXCLUDED`，頁面最外層加 `ph-no-capture`。`/ingest` 轉送前 `proxy.ts` 會拿掉 cookie，不要把 `/ingest` 從 matcher 拿掉。
 
@@ -84,13 +68,10 @@ design/              # tokens.json（設計規範）、baseline.json（棘輪基
 2. `DESIGN.md`（有程式在擋的規範）＋ `DESIGN-SYSTEM.md`（設計語言與元件）。
 3. `法規MD轉檔/法規結構化-第20屆.json` — 種子資料（38 部/772 條，已解析）。
 4. `prototype/DESIGN-NOTES.md`、`prototype/law-codex-v*.html` — 設計方向與原型。
-5. `PROMPTS.md` — 分階段實作腳本（作者會逐段貼給你）。
+5. `PROMPTS.md` — 什麼時候該停下來問。
 
 ## 成功標準
-- 查詢：中文分詞正確、條文與參照可互跳、修正沿革可展開，公開可用且快。
-- 檢核（免費層）：能撈出相關條文＋命中理由＋規則旗標，全部可點回原文；零 token 可獨立運作。
-- 時程：從一個「錨定日」（如 10 月常會）自動推出所有法定期限，每條標明法源，並可發提醒。
-- 無障礙達 WCAG AA；整體設計不 generic、符合 DESIGN-SYSTEM。
+- 查詢好讀、好查、夠快；檢核不花 token 也能獨立運作，結果都點得回原文；時程從一個錨定日（如 10 月常會）自動推出法定期限，每條標明法源、可發提醒；無障礙達 WCAG AA。
 
 <!-- BEGIN:nextjs-agent-rules -->
 
